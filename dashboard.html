@@ -2118,9 +2118,19 @@
   <script>
     // Dashboard Navigation
     $(function () {
-      // Hide all sections except overview
+      // Hide all sections except default
       $('.dash-section').hide();
-      $('#dashboard-overview').show();
+      
+      // Set active nav item based on current hash or default to active-testing
+      const currentHash = window.location.hash.replace('#', '') || 'active-testing';
+      
+      $('.sidebar-nav a[href="#' + currentHash + '"], .mobile-nav a[href="#' + currentHash + '"]').addClass('active');
+
+      if (currentHash === 'dashboard') {
+        $('#dashboard-overview').show();
+      } else {
+        $('#' + currentHash).show();
+      }
 
       // Handle navigation clicks
       $('.sidebar-nav a, .mobile-nav a').on('click', function (e) {
@@ -2155,15 +2165,6 @@
         // For dashboard sidebar
         $('#sidebar').removeClass('open');
       });
-
-      // Set active nav item based on current hash
-      const currentHash = window.location.hash.replace('#', '') || 'dashboard';
-      $('.sidebar-nav a[href="#' + currentHash + '"], .mobile-nav a[href="#' + currentHash + '"]').addClass('active');
-
-      if (currentHash !== 'dashboard') {
-        $('.dash-section').hide();
-        $('#' + currentHash).show();
-      }
     });
   </script>
   <script>

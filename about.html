@@ -57,24 +57,8 @@
                 d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
             </svg>
           </button>
-          <a href="register.html" class="icon-btn" title="Register" aria-label="Register">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-              <circle cx="9" cy="7" r="4" />
-              <line x1="19" y1="8" x2="19" y2="14" />
-              <line x1="22" y1="11" x2="16" y2="11" />
-            </svg>
-          </a>
-          <a href="dashboard.html" class="icon-btn" title="Dashboard" aria-label="Dashboard">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="7" height="7" />
-              <rect x="14" y="3" width="7" height="7" />
-              <rect x="14" y="14" width="7" height="7" />
-              <rect x="3" y="14" width="7" height="7" />
-            </svg>
-          </a>
+          <a href="dashboard.html" class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.8rem;">Dashboard</a>
+          <a href="register.html" class="btn btn-primary" style="padding: 8px 16px; font-size: 0.8rem;">Login</a>
         </div>
       </nav>
 
@@ -134,7 +118,7 @@
     </div>
   </aside>
 
-  <section class="hero" style="min-height:60vh;">
+  <section class="hero" style="min-height:40vh;">
     <div class="hero-bg"
       style="background-image:url('https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=1920&q=80');">
     </div>
@@ -175,19 +159,23 @@
   </div>
 
   <section class="section">
-    <div class="section-inner" style="max-width:900px;">
-      <h2 class="section-title reveal">The Story</h2>
-      <p class="section-subtitle reveal">From competitive gamer to professional QA architect.</p>
-      <div class="reveal" style="margin-bottom:40px;">
-        <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=80"
-          alt="Gaming Setup" style="width:100%;border-radius:var(--radius);margin-bottom:28px;">
-        <p style="color:var(--text-muted);line-height:1.8;">I started as a competitive esports player, obsessing over
-          frame data, hitbox precision, and netcode consistency. That obsession evolved into a career in software QA,
-          and eventually into QA Studio — a freelance practice built exclusively for indie game developers who need
-          AAA-grade testing without AAA budgets.</p>
-        <p style="color:var(--text-muted);line-height:1.8;margin-top:14px;">Over 5 years, I've tested 86+ titles across
-          14 platforms, filed 2,400+ bugs, and helped studios pass console certification on their first submission. I
-          don't just play games — I break them systematically so your players never have to.</p>
+    <div class="section-inner" style="max-width:1100px;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 40px; align-items: center; margin-bottom: 60px;">
+        <div class="reveal">
+          <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=80"
+            alt="Gaming Setup" style="width:100%;border-radius:var(--radius);">
+        </div>
+        <div class="reveal">
+          <h2 class="section-title" style="text-align: left; margin-bottom: 10px;">The Story</h2>
+          <p class="section-subtitle" style="text-align: left; margin: 0 0 20px 0; max-width: 100%;">From competitive gamer to professional QA architect.</p>
+          <p style="color:var(--text-muted);line-height:1.8;">I started as a competitive esports player, obsessing over
+            frame data, hitbox precision, and netcode consistency. That obsession evolved into a career in software QA,
+            and eventually into QA Studio — a freelance practice built exclusively for indie game developers who need
+            AAA-grade testing without AAA budgets.</p>
+          <p style="color:var(--text-muted);line-height:1.8;margin-top:14px;">Over 5 years, I've tested 86+ titles across
+            14 platforms, filed 2,400+ bugs, and helped studios pass console certification on their first submission. I
+            don't just play games — I break them systematically so your players never have to.</p>
+        </div>
       </div>
 
       <h2 class="section-title reveal">Why Indie Developers Trust QA Studio</h2>

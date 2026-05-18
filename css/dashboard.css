@@ -208,14 +208,6 @@
 
 /* ── Reports Export: Mobile table/card scroll fix ── */
 @media(max-width:1100px){
-  #reports-export .dash-panel:nth-child(1) > div {
-    display: block;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-  #reports-export .data-table {
-    min-width: 460px;
-  }
   #reports-export .dash-panel .card > div[style*="space-between"] {
     flex-wrap: wrap;
     gap: 8px;

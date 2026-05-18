@@ -554,6 +554,7 @@ ul,ol { list-style:none; }
 
 /* ---------- Cards ---------- */
 .card-grid { display:grid; gap:24px; }
+.grid-equal-height { grid-auto-rows: 1fr; }
 .card {
   background: var(--bg-card);
   border:1px solid var(--border-color);
@@ -561,6 +562,9 @@ ul,ol { list-style:none; }
   padding:32px;
   transition: var(--transition);
   position:relative; overflow:hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 .card:hover {
   transform:translateY(-6px);
@@ -575,7 +579,7 @@ ul,ol { list-style:none; }
   box-shadow: var(--neon-glow-cyan);
 }
 .card h3, .card h4 { font-size:1.15rem; margin-bottom:10px; color: var(--text-main); }
-.card p { color: var(--text-muted); font-size:0.92rem; line-height:1.6; }
+.card p { color: var(--text-muted); font-size:0.92rem; line-height:1.6; flex: 1; }
 
 .card-image {
   width: 100%;
@@ -934,6 +938,9 @@ ul,ol { list-style:none; }
 .bug-card {
   background: var(--bg-card); border:1px solid var(--border-color);
   border-radius: var(--radius); overflow:hidden; transition:var(--transition);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 .bug-card:hover { border-color: var(--accent-pink); box-shadow:var(--shadow-lg); }
 .bug-card-header { padding:18px 22px; border-bottom:1px solid var(--border-color); display:flex; align-items:center; justify-content:space-between; }
@@ -944,10 +951,10 @@ ul,ol { list-style:none; }
 .severity-high { background:rgba(251,146,60,0.15); color:#fb923c; border:1px solid #fb923c; }
 .severity-medium { background:rgba(251,191,36,0.15); color:#fbbf24; border:1px solid #fbbf24; }
 .severity-low { background:rgba(34,197,94,0.15); color:#22c55e; border:1px solid #22c55e; }
-.bug-card-body { padding:22px; }
+.bug-card-body { padding:22px; flex: 1; display: flex; flex-direction: column; }
 .bug-card-body h4 { font-size:1rem; margin-bottom:8px; color: var(--text-main); }
-.bug-card-body p { font-size:0.9rem; color: var(--text-muted); line-height:1.6; }
-.bug-meta { display:flex; gap:16px; margin-top:14px; font-size:0.8rem; color: var(--text-muted); }
+.bug-card-body p { font-size:0.9rem; color: var(--text-muted); line-height:1.6; flex: 1; }
+.bug-meta { display:flex; gap:16px; margin-top:auto; font-size:0.8rem; color: var(--text-muted); }
 
 /* ---------- Scroll Animations ---------- */
 .reveal { opacity:0; transform:translateY(40px); transition:opacity .8s ease, transform .8s ease; }

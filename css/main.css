@@ -554,7 +554,10 @@ ul,ol { list-style:none; }
 
 /* ---------- Cards ---------- */
 .card-grid { display:grid; gap:24px; }
-.grid-equal-height { grid-auto-rows: 1fr; }
+.grid-equal-height {
+  display: grid !important;
+  grid-auto-rows: 1fr !important;
+}
 .card {
   background: var(--bg-card);
   border:1px solid var(--border-color);
@@ -1266,13 +1269,13 @@ input:checked + .slider:before {
   .bug-meta { flex-wrap: wrap; gap: 12px 20px; justify-content: flex-start; }
   .bug-meta span { white-space: nowrap; }
   
-  /* Grid Centering for last row — use align-items:flex-start so images
-     in cards of different heights stay top-aligned and don't stretch/distort */
+  /* Grid Centering for last row — stretch items to ensure equal heights
+     in each row, with fixed image heights preventing distortion */
   .grid-center-last {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    align-items: flex-start;   /* ← prevents image-height distortion */
+    align-items: stretch;   /* ← ensures equal heights in each row */
     gap: 24px;
   }
   .grid-center-last > * {

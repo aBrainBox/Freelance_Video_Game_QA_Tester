@@ -1348,3 +1348,29 @@ input:checked + .slider:before {
     flex-shrink: 0 !important;
   }
 }
+
+/* ---------- QA Workflow Grid (2x2 Layout) ---------- */
+.workflow-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.workflow-grid .card {
+  text-align: center !important;
+  align-items: center;
+}
+
+.workflow-grid .card h3,
+.workflow-grid .card p {
+  text-align: center !important;
+}
+
+@media (max-width: 768px) {
+  .workflow-grid {
+    grid-template-columns: 1fr;
+    max-width: 450px;
+  }
+}

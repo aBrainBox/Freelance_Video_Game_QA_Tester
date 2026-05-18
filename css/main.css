@@ -1253,25 +1253,40 @@ input:checked + .slider:before {
   .section-inner { width: 100%; max-width: 1300px; margin: 0 auto; }
   .section-subtitle { margin-bottom: 40px !important; }
   
-  /* Bug Card Alignment Fixes for 1024p */
-  .bug-card { margin: 0 auto !important; width: 100%; max-width: 800px; text-align: center; }
-  .bug-card-body { text-align: center; }
-  .bug-meta { flex-wrap: wrap; gap: 12px 20px; justify-content: center; }
+  /* Bug Card Alignment Fixes for 1024p — keep card full-width, left-align body */
+  .bug-card { margin: 0 auto !important; width: 100%; max-width: 800px; }
+  .bug-card-body { text-align: left; }
+  .bug-meta { flex-wrap: wrap; gap: 12px 20px; justify-content: flex-start; }
   .bug-meta span { white-space: nowrap; }
   
-  /* Grid Centering for last row */
+  /* Grid Centering for last row — use align-items:flex-start so images
+     in cards of different heights stay top-aligned and don't stretch/distort */
   .grid-center-last {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
+    align-items: flex-start;   /* ← prevents image-height distortion */
     gap: 24px;
   }
   .grid-center-last > * {
-    flex: 1 1 300px;
-    max-width: 400px;
+    flex: 0 1 calc(50% - 12px); /* 2-column at 1024px */
+    max-width: 420px;
+    min-width: 260px;
   }
+  /* Service catalog grid (Portfolio Success Stories) keeps left text */
   .service-catalog-grid > * {
     text-align: left !important;
+  }
+  /* Card images must fill their flex card and stay at fixed height */
+  .grid-center-last .card-image {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+  }
+  /* Workflow (circular) images — already centered via margin:auto, keep that */
+  .grid-center-last .workflow-image {
+    margin-left: auto;
+    margin-right: auto;
   }
 }
 

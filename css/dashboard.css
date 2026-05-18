@@ -151,6 +151,97 @@
 .dash-row-3 { grid-template-columns:repeat(3,1fr); }
 @media(max-width:1100px){ .dash-row-2,.dash-row-3{ grid-template-columns:1fr; } }
 
+/* ── Bug Reports: Tablet & Mobile Centering ── */
+@media(max-width:1100px){
+  /* Panel headings */
+  #bug-reports .dash-panel h4 {
+    text-align: center;
+  }
+
+  /* ── Section 1: Recent Bug Reports table ── */
+  /* Keep as block so overflow-x:auto scrolling works correctly */
+  #bug-reports .dash-panel:nth-child(1) > div { /* overflow-x wrapper */
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  #bug-reports .data-table {
+    min-width: 480px; /* ensures table scrolls rather than clips */
+  }
+  #bug-reports .data-table th,
+  #bug-reports .data-table td {
+    text-align: center;
+    padding: 12px 10px;
+  }
+
+  /* ── Section 2: Severity Breakdown ── */
+  #bug-reports .dash-panel:nth-child(2) > div:first-of-type {
+    justify-items: center;
+  }
+  #bug-reports .dash-panel:nth-child(2) .card {
+    text-align: center !important;
+    width: 100%;
+  }
+  /* Trend Analysis rows */
+  #bug-reports .dash-panel:nth-child(2) > div:last-of-type > div > div {
+    justify-content: center !important;
+    gap: 16px;
+  }
+
+  /* ── Section 3: Resolution Timeline ── */
+  #bug-reports .dash-panel:nth-child(3) .card {
+    text-align: center;
+  }
+  #bug-reports .dash-panel:nth-child(3) .card > div:first-child {
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  #bug-reports .dash-panel:nth-child(3) .card > div[style*="grid-template-columns"] {
+    justify-items: center;
+  }
+  #bug-reports .dash-panel:nth-child(3) .card:last-child > div > div {
+    justify-content: center !important;
+    gap: 12px;
+  }
+}
+
+/* ── Reports Export: Mobile table/card scroll fix ── */
+@media(max-width:1100px){
+  #reports-export .dash-panel:nth-child(1) > div {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  #reports-export .data-table {
+    min-width: 460px;
+  }
+  #reports-export .dash-panel .card > div[style*="space-between"] {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+@media(max-width:768px){
+  /* Tighten table padding on phones */
+  #bug-reports .data-table th,
+  #bug-reports .data-table td,
+  #reports-export .data-table th,
+  #reports-export .data-table td {
+    padding: 10px 6px;
+    font-size: 0.78rem;
+  }
+  /* Severity stat cards: keep 2×2 on phones */
+  #bug-reports .dash-panel:nth-child(2) > div:first-of-type {
+    grid-template-columns: 1fr 1fr;
+  }
+  /* Reports Export recent-report cards: stack button below text on tiny screens */
+  #reports-export .card > div > div:first-child + button,
+  #reports-export .card > div > div:first-child ~ button {
+    align-self: flex-start;
+  }
+}
+
 .dash-panel {
   background: var(--bg-card); border:1px solid var(--border-color);
   border-radius: var(--radius); padding:22px;
@@ -176,15 +267,35 @@
   [dir="rtl"] .dashboard-sidebar { transform:translateX(100%); }
   .dashboard-sidebar.open { transform:translateX(0); }
   .dashboard-main { margin-left:0; }
-  .dashboard-topbar { left:0; padding: 0 15px; justify-content: space-between; }
+  /* Make topbar relative so brand can be absolutely centered */
+  .dashboard-topbar {
+    left:0;
+    padding: 0 15px;
+    justify-content: space-between;
+    position: relative;
+  }
   [dir="rtl"] .dashboard-topbar { right:0; }
   [dir="rtl"] .dashboard-main { margin-right:0; }
   .sidebar-toggle { display:none; }
-  .sidebar-toggle-btn { display:flex; order: 1; margin-right: 15px; }
-  .topbar-brand { display:flex !important; order: 2; }
+  .sidebar-toggle-btn { display:flex; order: 1; flex-shrink:0; }
+  /* Absolutely center the QA STUDIO brand in the topbar */
+  .topbar-brand {
+    display:flex !important;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    order: 2;
+    white-space: nowrap;
+    pointer-events: auto;
+  }
+  [dir="rtl"] .topbar-brand {
+    left: auto;
+    right: 50%;
+    transform: translateX(50%);
+  }
   .topbar-actions { display:none; }
   .topbar-search { display:none; }
-  .topbar-actions-group { width: auto; margin-left: auto; order: 3; }
+  .topbar-actions-group { width: auto; margin-left: auto; order: 3; flex-shrink:0; }
 }
 
 @media(max-width: 768px) {
@@ -277,9 +388,19 @@
     padding: 0 20px !important;
   }
   
-  /* Dashboard Title Centering */
-  .dash-section h3, .dashboard-main h1, .dash-panel h4 {
+  /* Section title centering — only h3 section headers, NOT panel h4 headings.
+     Panel h4 stays left-aligned so it stays consistent with its panel content. */
+  .dash-section > h3,
+  .dashboard-main > h1 {
     text-align: center !important;
-    margin-bottom: 30px !important;
+    margin-bottom: 24px !important;
+  }
+
+  /* Bug-tracking & Reports panels: all inner data-tables get horizontal scroll */
+  .dash-panel {
+    overflow-x: auto;
+  }
+  .data-table {
+    min-width: 460px;
   }
 }

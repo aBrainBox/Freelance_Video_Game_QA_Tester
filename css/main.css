@@ -1287,7 +1287,7 @@ input:checked + .slider:before {
   /* Grid Centering for last row — stretch items to ensure equal heights
      in each row, with fixed image heights preventing distortion */
   .grid-center-last {
-    display: flex;
+    display: flex !important;
     flex-wrap: wrap;
     justify-content: center;
     align-items: stretch;   /* ← ensures equal heights in each row */
@@ -1327,14 +1327,15 @@ input:checked + .slider:before {
   
   /* Grid centering specifically for tablet view as requested */
   .grid-center-last {
-    display: flex;
+    display: flex !important;
     flex-wrap: wrap;
     justify-content: center;
     gap: 24px;
   }
   .grid-center-last > * {
-    flex: 1 1 300px;
-    max-width: 400px;
+    flex: 0 1 calc(50% - 12px);
+    max-width: 420px;
+    min-width: 260px;
   }
 }
 
@@ -1387,5 +1388,12 @@ input:checked + .slider:before {
   .workflow-grid {
     grid-template-columns: 1fr;
     max-width: 450px;
+  }
+}
+
+@media (max-width: 576px) {
+  .grid-center-last > * {
+    flex: 1 1 100% !important;
+    max-width: 400px;
   }
 }

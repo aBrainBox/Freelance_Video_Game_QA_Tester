@@ -553,7 +553,21 @@ ul,ol { list-style:none; }
 }
 
 /* ---------- Cards ---------- */
-.card-grid { display:grid; gap:24px; }
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+@media (max-width: 1024px) {
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 768px) {
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+}
 .grid-equal-height {
   display: grid !important;
   grid-auto-rows: 1fr !important;
@@ -827,6 +841,7 @@ ul,ol { list-style:none; }
   background: var(--accent-gradient); color:#fff;
   font-size:0.7rem; font-weight:700; text-transform:uppercase;
   padding:6px; letter-spacing:1.5px;
+  text-align: center;
 }
 .pricing-content {
   padding:36px 28px 20px;

@@ -1286,23 +1286,24 @@ input:checked + .slider:before {
   
   /* Grid Centering for last row — stretch items to ensure equal heights
      in each row, with fixed image heights preventing distortion */
+  /* Grid Layout to keep all cards equal size in all views */
   .grid-center-last {
-    display: flex !important;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: stretch;   /* ← ensures equal heights in each row */
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    grid-auto-rows: 1fr !important;
     gap: 24px;
   }
   .grid-center-last > * {
-    flex: 0 1 calc(50% - 12px); /* 2-column at 1024px */
-    max-width: 420px;
-    min-width: 260px;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    flex: none !important;
   }
   /* Service catalog grid (Portfolio Success Stories) keeps left text */
   .service-catalog-grid > * {
     text-align: left !important;
   }
-  /* Card images must fill their flex card and stay at fixed height */
+  /* Card images must fill their grid card and stay at fixed height */
   .grid-center-last .card-image {
     width: 100%;
     height: 180px;
@@ -1326,16 +1327,18 @@ input:checked + .slider:before {
   .bug-card-body p, .bug-card-body h4 { text-align: left !important; }
   
   /* Grid centering specifically for tablet view as requested */
+  /* Keep grid layout on 768px */
   .grid-center-last {
-    display: flex !important;
-    flex-wrap: wrap;
-    justify-content: center;
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    grid-auto-rows: 1fr !important;
     gap: 24px;
   }
   .grid-center-last > * {
-    flex: 0 1 calc(50% - 12px);
-    max-width: 420px;
-    min-width: 260px;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    flex: none !important;
   }
 }
 
@@ -1369,6 +1372,7 @@ input:checked + .slider:before {
 .workflow-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
+  grid-auto-rows: 1fr;
   gap: 24px;
   max-width: 900px;
   margin: 0 auto;
@@ -1392,8 +1396,13 @@ input:checked + .slider:before {
 }
 
 @media (max-width: 576px) {
+  .grid-center-last {
+    grid-template-columns: 1fr !important;
+  }
   .grid-center-last > * {
-    flex: 1 1 100% !important;
-    max-width: 400px;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    flex: none !important;
   }
 }

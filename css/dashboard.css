@@ -259,12 +259,14 @@
   [dir="rtl"] .dashboard-sidebar { transform:translateX(100%); }
   .dashboard-sidebar.open { transform:translateX(0); }
   .dashboard-main { margin-left:0; }
-  /* Make topbar relative so brand can be absolutely centered */
+  /* Make topbar fixed so it stays visible during scroll */
   .dashboard-topbar {
-    left:0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
     padding: 0 15px;
     justify-content: space-between;
-    position: relative;
   }
   [dir="rtl"] .dashboard-topbar { right:0; }
   [dir="rtl"] .dashboard-main { margin-right:0; }
